@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Family Expense Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Expense Tracker</h2>
+
+<input id="user" placeholder="Your name">
+<input id="amount" type="number" placeholder="Amount">
+<select id="category">
+  <option>Food</option>
+  <option>Travel</option>
+  <option>Shopping</option>
+  <option>Bills</option>
+  <option>Other</option>
+</select>
+<input id="notes" placeholder="Notes (optional)">
+<button onclick="saveExpense()">Save</button>
+
+<p id="status"></p>
+
+<script>
+const API_URL = "PASTE_YOUR_APPS_SCRIPT_URL_HERE";
+
+function saveExpense() {
+  const data = {
+    user: user.value,
+    amount: amount.value,
+    category: category.value,
+    notes: notes.value
+  };
+
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify(data)
+  })
+  .then(() => status.innerText = "Saved ✅")
+  .catch(() => status.innerText = "Error ❌");
+}
+</script>
+
+</body>
+</html>
